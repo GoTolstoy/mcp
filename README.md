@@ -93,6 +93,14 @@ This repository is also a Cursor plugin: [`.cursor-plugin/plugin.json`](./.curso
 
 To try it locally, link a clone of this repository to `~/.cursor/plugins/local/tolstoy` and reload Cursor. The Cursor-only skill and agent live under `cursor/` so the Claude plugin keeps its own two skills.
 
+### Antigravity plugin
+
+[`plugins/antigravity/`](./plugins/antigravity/) is an Antigravity plugin with the Tolstoy workspace server. Antigravity runs the OAuth sign-in itself. See its [README](./plugins/antigravity/README.md).
+
+### Hermes Agent plugin
+
+[`plugins/hermes/`](./plugins/hermes/) is a portable Agent Plugins package for Hermes Agent with the Tolstoy workspace server. Hermes needs one `config.yaml` entry to turn on OAuth; its [README](./plugins/hermes/README.md) shows it.
+
 ### Example client config
 
 ```json
@@ -127,6 +135,8 @@ One repository serves every client, and each one reads only its own files:
 | MCP Registry | `registry/*.server.json`, published by `.github/workflows/publish-mcp-registry.yml` |
 | Glama | `glama.json` |
 | Cline | `llms-install.md` |
+| Antigravity plugin | `plugins/antigravity/` |
+| Hermes Agent plugin | `plugins/hermes/` |
 
 The Claude plugin is the repository root, so Anthropic's directory checks every file in the repository against its [file rules](https://claude.com/docs/plugins/pre-submission-checklist) and [policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). Cursor-only skills and agents stay under `cursor/`, because Claude Code loads `skills/` and `agents/` at the root. See [AGENTS.md](./AGENTS.md) before changing the tree.
 

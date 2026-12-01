@@ -1,6 +1,6 @@
 # Instructions for agents working in this repository
 
-This public repository holds the Tolstoy MCP listing for several clients at once. Claude, Cursor, the MCP Registry, Glama and other public directories read the default branch (`main`), so every merge goes live for all of them. A change must not break any of them.
+This public repository holds the Tolstoy MCP listing for several clients at once. Cursor, the MCP Registry, Glama, Antigravity and other public directories read the default branch (`main`), so every merge goes live for all of them. Hermes and the Grok Build marketplace read the commit their catalog entry pins. A change must not break any of them.
 
 ## Read the provider rules first
 
@@ -15,6 +15,8 @@ Before you change the file tree or a manifest, read the current rules. Don't rel
 - Cursor Marketplace: [Plugins reference](https://cursor.com/docs/reference/plugins) and the [plugin schema](https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json).
 - MCP Registry: [registry docs](https://registry.modelcontextprotocol.io/docs) and the [registry repository docs](https://github.com/modelcontextprotocol/registry/tree/main/docs).
 - Glama: [server listing](https://glama.ai/mcp/servers/GoTolstoy/mcp) and the [`glama.json` schema](https://glama.ai/mcp/schemas/server.json).
+- Antigravity Plugin Marketplace: [Build plugins](https://antigravity.google/docs/build-plugins), including its multi-tool repository section, and the [MCP guide](https://antigravity.google/docs/mcp).
+- Hermes plugin catalog: [Submitting to the plugin catalog](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission) and [portable Agent Plugins packages](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/#portable-agent-plugins-v1-packages).
 - Possible future stores:
   - OpenAI plugins for ChatGPT and Codex: [package](https://developers.openai.com/plugins/build/plugins) and [submit](https://developers.openai.com/plugins/deploy/submission).
   - Gemini CLI extensions: [reference](https://geminicli.com/docs/extensions/reference/) and [release](https://geminicli.com/docs/extensions/releasing/).
@@ -28,6 +30,8 @@ Before you change the file tree or a manifest, read the current rules. Don't rel
 | Cursor Marketplace | `.cursor-plugin/plugin.json`, `mcp.json`, `skills/`, `cursor/`, `rules/`, and the logo the manifest names |
 | MCP Registry | `registry/*.server.json`, published manually by `.github/workflows/publish-mcp-registry.yml` |
 | Glama | `glama.json` |
+| Antigravity Plugin Marketplace | `plugins/antigravity/` only: `plugin.json`, `mcp_config.json`, `README.md` and its own logo |
+| Hermes plugin catalog | `plugins/hermes/` only (`subdir` in its catalog entry): `plugin.json`, `mcp.json` and `README.md` |
 | Cline and other MCP directories | `README.md`, `llms-install.md`, `mcp.json` |
 
 The MCP server itself is `https://apilb.gotolstoy.com/mcp/v1/mcp`. Nothing in this repository deploys it.
@@ -36,7 +40,8 @@ The MCP server itself is `https://apilb.gotolstoy.com/mcp/v1/mcp`. Nothing in th
 
 - **The Claude plugin is the repository root.** That was set when the plugin was submitted, and changing it means a new submission.
 - **Every file in the repository is part of the Claude plugin.** A file added for Cursor, a registry or a store is still checked by the Claude directory. Before adding or renaming a file, check its type, its size, and how other files mention it against the [layout](https://claude.com/docs/plugins/pre-submission-checklist#repository-and-folder-layout) and [plugin folder files](https://claude.com/docs/plugins/pre-submission-checklist#files-in-the-plugin-folder) sections of the checklist, and against the latest portal finding. This applies to Markdown too, including how docs refer to images. If a client needs a file the Claude directory won't accept, don't add it here. Raise it with the repository owner instead: the alternative is a Claude plugin in a subfolder, which needs a new Claude submission.
-- **One repository serves both plugins.** The Cursor and Claude submissions both point at `GoTolstoy/mcp`. Moving either one means a new store submission.
+- **One repository serves several plugins.** The Cursor submission points at the root of `GoTolstoy/mcp`, so moving it means a new store submission.
+- **Stores with their own manifest format get a subfolder.** Antigravity and Hermes each read a self-contained folder under `plugins/`, so their `plugin.json` never sits at the root, where Cursor would read it as an Agent Plugins manifest. Keep each folder self-contained: those stores don't read files outside it.
 - **`skills/` at the root is shared.** Claude Code loads `skills/` and `agents/` from the plugin root, and the Cursor manifest also lists `skills/`. Put a skill there only if both clients should ship it.
 - **Cursor-only files live under `cursor/`, `rules/` and `.cursor-plugin/`.** Cursor-only skills and agents go in `cursor/skills/` and `cursor/agents/`, never in a root `agents/` or `skills/`. Use a rule file format that both Cursor and the Claude directory accept.
 - **Registry manifests stay at `registry/*.server.json`.** The publish workflow reads those paths.
