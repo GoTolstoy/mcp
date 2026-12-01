@@ -1,12 +1,12 @@
 # Instructions for agents working in this repository
 
-This public repository holds the Tolstoy MCP listing for several clients at once. Cursor, Claude Code, the MCP Registry, Glama, Antigravity and other public directories read the default branch (`main`), so every merge goes live for all of them. Hermes and the Grok Build marketplace read the commit their catalog entry pins. A change must not break any of them.
+This public repository holds the Tolstoy MCP listing for several clients at once. Cursor, the MCP Registry, Glama, Antigravity and other public directories read the default branch (`main`), so every merge goes live for all of them. Hermes and the Grok Build marketplace read the commit their catalog entry pins. A change must not break any of them.
 
 ## Read the provider rules first
 
 Before you change the file tree or a manifest, read the current rules. Don't rely on a copy of them here or in the README.
 
-- Claude plugin (Claude Code; the Claude directory listing itself comes from [GoTolstoy/claude-plugin](https://github.com/GoTolstoy/claude-plugin)):
+- Claude plugin directory:
   - [Submit a plugin](https://claude.com/docs/plugins/submit)
   - [Pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist)
   - [Plugins reference](https://code.claude.com/docs/en/plugins-reference)
@@ -26,7 +26,7 @@ Before you change the file tree or a manifest, read the current rules. Don't rel
 
 | Client | Reads |
 | --- | --- |
-| Claude Code | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, and the rest of the repository, because the plugin folder is the root |
+| Claude plugin directory | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, and the rest of the repository, because the plugin folder is the root |
 | Cursor Marketplace | `.cursor-plugin/plugin.json`, `mcp.json`, `skills/`, `cursor/`, `rules/`, and the logo the manifest names |
 | MCP Registry | `registry/*.server.json`, published manually by `.github/workflows/publish-mcp-registry.yml` |
 | Glama | `glama.json` |
@@ -40,7 +40,7 @@ The MCP server itself is `https://apilb.gotolstoy.com/mcp/v1/mcp`. Nothing in th
 
 - **The Claude plugin is the repository root.** That was set when the plugin was submitted, and changing it means a new submission.
 - **Every file in the repository is part of the Claude plugin.** A file added for Cursor, a registry or a store is still checked by the Claude directory. Before adding or renaming a file, check its type, its size, and how other files mention it against the [layout](https://claude.com/docs/plugins/pre-submission-checklist#repository-and-folder-layout) and [plugin folder files](https://claude.com/docs/plugins/pre-submission-checklist#files-in-the-plugin-folder) sections of the checklist, and against the latest portal finding. This applies to Markdown too, including how docs refer to images. If a client needs a file the Claude directory won't accept, don't add it here. Raise it with the repository owner instead: the alternative is a Claude plugin in a subfolder, which needs a new Claude submission.
-- **One repository serves several plugins.** The Cursor submission points at the root of `GoTolstoy/mcp`, so moving it means a new store submission. The Claude directory submission comes from `GoTolstoy/claude-plugin`.
+- **One repository serves several plugins.** The Cursor submission points at the root of `GoTolstoy/mcp`, so moving it means a new store submission.
 - **Stores with their own manifest format get a subfolder.** Antigravity and Hermes each read a self-contained folder under `plugins/`, so their `plugin.json` never sits at the root, where Cursor would read it as an Agent Plugins manifest. Keep each folder self-contained: those stores don't read files outside it.
 - **`skills/` at the root is shared.** Claude Code loads `skills/` and `agents/` from the plugin root, and the Cursor manifest also lists `skills/`. Put a skill there only if both clients should ship it.
 - **Cursor-only files live under `cursor/`, `rules/` and `.cursor-plugin/`.** Cursor-only skills and agents go in `cursor/skills/` and `cursor/agents/`, never in a root `agents/` or `skills/`. Use a rule file format that both Cursor and the Claude directory accept.
