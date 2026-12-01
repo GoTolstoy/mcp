@@ -1,5 +1,11 @@
 # Changelog
 
+## Antigravity 1.0.0 and Hermes 1.0.0 - 2026-12-01
+
+- New Antigravity plugin in `plugins/antigravity/`: manifest, the Tolstoy workspace server (OAuth) and a README for the marketplace page.
+- New portable Agent Plugins package for Hermes Agent in `plugins/hermes/`: manifest, the Tolstoy workspace server marked `untrusted`, and a README with the OAuth setup and disclosures.
+- AGENTS.md and README list both folders. The Claude, Cursor, registry and Glama files are unchanged.
+
 ## 1.2.6 (Claude) - 2026-11-20
 
 - AGENTS.md and README link to each provider's rules instead of restating them.
