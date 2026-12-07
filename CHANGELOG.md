@@ -1,5 +1,10 @@
 # Changelog
 
+## Pink logo - 2026-12-07
+
+- The Cursor listing icon and the 400 by 400 logo for Cline are now the pink Tolstoy logo, the same mark as the ChatGPT app, on an opaque square so Cursor shows no halo. Same paths and sizes.
+- The Claude icon and the MCP Registry logo are unchanged, so the Claude plugin's content and version stay the same. No version changes.
+
 ## Antigravity 1.0.0 and Hermes 1.0.0 - 2026-12-01
 
 - New Antigravity plugin in `plugins/antigravity/`: manifest, the Tolstoy workspace server (OAuth) and a README for the marketplace page.
